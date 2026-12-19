@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim AS build
+FROM node:22.24.0-bookworm-slim AS build
 
 WORKDIR /app
 RUN corepack enable
@@ -12,7 +12,7 @@ ENV NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=$NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 ENV ROUTECRAFT_DB_PATH=:memory:
 RUN pnpm build && pnpm prune --prod
 
-FROM node:22-bookworm-slim AS runtime
+FROM node:22.24.0-bookworm-slim AS runtime
 
 WORKDIR /app
 ENV NODE_ENV=production
